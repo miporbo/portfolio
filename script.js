@@ -577,3 +577,129 @@ if (!("IntersectionObserver" in window)) {
     revealObserver.observe(element);
   });
 }
+
+/* ---------- HALKA 3D (added 2026-12-03) ----------
+   Light 3D: project-card tilt, hero terminal parallax, skill-chip
+   tilt, plus an ON/OFF switch, a tilt-strength slider and an
+   auto-demo button (for touch screens). Turning 3D off removes
+   the body class, so the original flat styles come back. If this
+   whole block is deleted, the site works exactly as before. */
+(function () {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  const toggleBtn = document.getElementById("fx3d-toggle");
+  const intensityInput = document.getElementById("fx3d-intensity");
+  const autoBtn = document.getElementById("fx3d-auto");
+  const cards = Array.from(document.querySelectorAll(".card.project"));
+  const terminal = document.querySelector(".terminal");
+  const hero = document.querySelector(".hero");
+  const chips = Array.from(document.querySelectorAll(".chips span"));
+
+  let strength = 1;
+  let enabled = !reduceMotion;
+  try {
+    if (localStorage.getItem("fx3d") === "off") enabled = false;
+    if (localStorage.getItem("fx3d") === "on") enabled = true;
+  } catch (e) { /* private mode: keep default */ }
+  if (reduceMotion) enabled = false;
+
+  function resetVars(el, names) {
+    names.forEach((name) => el.style.setProperty(name, "0deg"));
+  }
+
+  function resetAll() {
+    cards.forEach((card) => resetVars(card, ["--rx", "--ry"]));
+    if (terminal) resetVars(terminal, ["--tx", "--ty"]);
+    chips.forEach((chip) => resetVars(chip, ["--cx", "--cy"]));
+  }
+
+  function applyState() {
+    document.body.classList.toggle("fx-3d-on", enabled);
+    if (toggleBtn) {
+      toggleBtn.textContent = enabled ? "3D: ON" : "3D: OFF";
+      toggleBtn.setAttribute("aria-pressed", String(enabled));
+    }
+    if (!enabled) resetAll();
+  }
+
+  // Tilt from pointer position: -max..max degrees.
+  function tiltFromEvent(el, event, max, rxName, ryName) {
+    const rect = el.getBoundingClientRect();
+    const px = (event.clientX - rect.left) / rect.width - 0.5;
+    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    el.style.setProperty(ryName, `${(px * 2 * max * strength).toFixed(2)}deg`);
+    el.style.setProperty(rxName, `${(-py * 2 * max * strength).toFixed(2)}deg`);
+  }
+
+  if (finePointer) {
+    cards.forEach((card) => {
+      card.addEventListener("pointermove", (event) => {
+        if (enabled) tiltFromEvent(card, event, 7, "--rx", "--ry");
+      });
+      card.addEventListener("pointerleave", () => resetVars(card, ["--rx", "--ry"]));
+    });
+
+    if (hero && terminal) {
+      hero.addEventListener("pointermove", (event) => {
+        if (enabled) tiltFromEvent(terminal, event, 4, "--tx", "--ty");
+      });
+      hero.addEventListener("pointerleave", () => resetVars(terminal, ["--tx", "--ty"]));
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("pointermove", (event) => {
+        if (enabled) tiltFromEvent(chip, event, 6, "--cx", "--cy");
+      });
+      chip.addEventListener("pointerleave", () => resetVars(chip, ["--cx", "--cy"]));
+    });
+  }
+
+  toggleBtn?.addEventListener("click", () => {
+    enabled = !enabled;
+    try { localStorage.setItem("fx3d", enabled ? "on" : "off"); } catch (e) {}
+    applyState();
+  });
+
+  intensityInput?.addEventListener("input", () => {
+    strength = parseFloat(intensityInput.value) || 1;
+  });
+
+  // Auto demo: wave the cards one by one (for touch screens).
+  let autoRunning = false;
+  autoBtn?.addEventListener("click", () => {
+    if (autoRunning || !cards.length) return;
+    autoRunning = true;
+    const wasEnabled = enabled;
+    enabled = true;
+    applyState();
+    if (autoBtn) autoBtn.textContent = "demo running...";
+    const work = document.getElementById("work");
+    if (work) {
+      const r = work.getBoundingClientRect();
+      if (r.top < 0 || r.bottom > window.innerHeight) {
+        work.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
+    }
+    const start = performance.now();
+    const duration = 2600;
+    function step(now) {
+      const t = (now - start) / duration;
+      if (t >= 1) {
+        resetAll();
+        autoRunning = false;
+        if (autoBtn) autoBtn.textContent = "auto demo";
+        if (!wasEnabled) { enabled = false; applyState(); }
+        return;
+      }
+      cards.forEach((card, i) => {
+        const phase = t * Math.PI * 2 + i * 0.7;
+        card.style.setProperty("--ry", `${(Math.sin(phase) * 7 * strength).toFixed(2)}deg`);
+        card.style.setProperty("--rx", `${(Math.cos(phase) * 5 * strength).toFixed(2)}deg`);
+      });
+      requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  });
+
+  applyState();
+})();

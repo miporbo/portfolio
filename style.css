@@ -1474,55 +1474,10 @@ body.cursor-enabled input {
   }
 }
 
-/* ===== Halka 3D (added 2026-12-03) ===== 
-   Light 3D only: tilt on project cards, hero terminal and skill
-   chips. When 3D is OFF (body has no .fx-3d-on) every rule below
-   is inactive and the original flat look returns untouched. */
-
-.fx3d-controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-  margin: 14px 0 4px;
-  font-size: 12px;
-  color: var(--muted);
-}
-
-.fx3d-label {
-  letter-spacing: .18em;
-  color: var(--cyan);
-}
-
-.fx3d-toggle,
-.fx3d-auto {
-  padding: 7px 12px;
-  border: 1px solid var(--cyan);
-  background: transparent;
-  color: var(--cyan);
-  font-family: var(--font-m);
-  font-size: 12px;
-  cursor: pointer;
-  transition: background .2s ease, color .2s ease;
-}
-
-.fx3d-toggle:hover,
-.fx3d-auto:hover {
-  background: var(--cyan);
-  color: var(--bg);
-}
-
-.fx3d-slider-label {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.fx3d-slider {
-  width: 110px;
-  accent-color: var(--cyan);
-  cursor: pointer;
-}
+/* ===== 3D tilt (added 2026-12-03, controls removed same day) =====
+   Light 3D, always on at max tilt: tilt on project cards, hero
+   terminal and skill chips. No buttons. Reduced-motion users
+   still get the flat look (see media query below). */
 
 /* Project cards: tilt comes from --rx / --ry set by script.js. */
 body.fx-3d-on .card.project {

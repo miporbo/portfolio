@@ -663,21 +663,29 @@ if (carouselTrack && carouselPrev && carouselNext) {
   startAuto();
 }
 
-/* ---------- SCROLL REVEAL ANIMATION ---------- */
+/* ---------- SCROLL REVEAL ANIMATION (reworked 2026-12-03, batch 2) ----------
+   Once-only, smoother (14px rise, .6s), and progressively enhanced:
+   the hidden start state exists only when JS adds html.js-reveal, which
+   happens only if IntersectionObserver exists AND the user has no
+   reduced-motion preference. No JS / no observer / reduced motion =
+   everything stays visible. Once revealed, an element is unobserved
+   and never hides again. */
 const revealElements = document.querySelectorAll(".reveal");
+const revealReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-if (!("IntersectionObserver" in window)) {
+if (!("IntersectionObserver" in window) || revealReduceMotion) {
   revealElements.forEach((element) => {
     element.classList.add("visible");
   });
 } else {
+  document.documentElement.classList.add("js-reveal");
+
   const revealObserver = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("visible");
-        } else {
-          entry.target.classList.remove("visible");
+          revealObserver.unobserve(entry.target);
         }
       });
     },

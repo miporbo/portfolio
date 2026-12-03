@@ -261,7 +261,7 @@ const projectDetails = {
     caseStudy: {
       how: "A menu loop (add / view / delete / exit) built from small functions. Tasks live in a list; viewing numbers them with enumerate, deleting pops one by its number. Wrong input is caught with try and except, so the program never crashes. On exit with option 4 the list is written to tasks.txt and read back on the next start, so tasks survive between runs.",
       choices: "A plain text file instead of a database: simple and readable. One function per job instead of one long script.",
-      note: "Tasks save only when you exit with option 4, and there is no edit option yet. The menu runs twice because main() is called twice — a bug to fix next."
+      note: "Tasks save only when you exit with option 4, and there is no edit option yet. The menu used to run twice because main() was called twice — fixed Dec 2026 by removing the duplicate call."
     },
     sample:
       "To-Do List Application\n" +

@@ -968,6 +968,15 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
     print("type 'help' to see the commands.");
   });
 
+  // Clear button: same as typing "clear".
+  const clearBtn = document.getElementById("hero-term-clear");
+  if (clearBtn) {
+    clearBtn.addEventListener("click", () => {
+      output.textContent = "";
+      input.focus();
+    });
+  }
+ 
   // Tap anywhere on the terminal to focus the input (mobile friendly).
   terminal.addEventListener("click", () => {
     input.focus();

@@ -1793,8 +1793,7 @@ html[data-theme="light"] .hero-terminal {
 
 .hero-term-output {
   padding: 14px 16px 4px;
-  min-height: 98px;
-  max-height: 180px;
+  height: 98px;
   overflow-y: auto;
   font-size: 13px;
   line-height: 1.7;
@@ -1846,6 +1845,25 @@ html[data-theme="light"] .hero-term-err {
   font-family: var(--font-m);
   font-size: 14px;
   caret-color: var(--cyan);
+}
+ 
+.hero-term-clear {
+  margin-left: auto;
+  padding: 2px 8px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  color: var(--muted);
+  font-family: var(--font-m);
+  font-size: 12px;
+  cursor: pointer;
+}
+ 
+.hero-term-clear:hover,
+.hero-term-clear:focus-visible {
+  color: var(--cyan);
+  border-color: var(--cyan);
+  outline: 0;
 }
 
 /* --- Hero depth: heading and code panel drift a few px apart. --- */

@@ -213,6 +213,11 @@ const projectDetails = {
       "Tracking score with variables.",
       "Using functions to organize code."
     ],
+    caseStudy: {
+      how: "Five questions live as a list of dictionaries, each with a question and an answer. A for loop asks them one by one; answers are compared with strip().lower(), so extra spaces and capital letters do not matter. A wrong answer shows the correct one, and the final score out of 5 comes with a message based on the result. Answering 'yes' to play again calls run_quiz() again.",
+      choices: "Questions are data, not code: adding one means adding a dictionary. The case-insensitive compare never punishes 'Dhaka' vs 'dhaka'.",
+      note: "The five questions are fixed in the code — no shuffle, and new ones need a file edit. Next step: load questions from a file and shuffle them."
+    },
     sample:
       "Welcome to the quiz! Please answer the following questions:\n" +
       "What is the capital of Bangladesh? dhaka\n" +
@@ -253,6 +258,11 @@ const projectDetails = {
       "Handling errors with try and except.",
       "Reading and writing text files."
     ],
+    caseStudy: {
+      how: "A menu loop (add / view / delete / exit) built from small functions. Tasks live in a list; viewing numbers them with enumerate, deleting pops one by its number. Wrong input is caught with try and except, so the program never crashes. On exit with option 4 the list is written to tasks.txt and read back on the next start, so tasks survive between runs.",
+      choices: "A plain text file instead of a database: simple and readable. One function per job instead of one long script.",
+      note: "Tasks save only when you exit with option 4, and there is no edit option yet. The menu runs twice because main() is called twice — a bug to fix next."
+    },
     sample:
       "To-Do List Application\n" +
       "1. Add Task\n" +
@@ -352,6 +362,10 @@ const modalFeatures = document.getElementById("project-modal-features");
 const modalLearning = document.getElementById("project-modal-learning");
 const modalSample = document.getElementById("project-modal-sample");
 const modalLinks = document.getElementById("project-modal-links");
+const modalCaseStudy = document.getElementById("project-modal-casestudy");
+const modalHow = document.getElementById("project-modal-how");
+const modalChoices = document.getElementById("project-modal-choices");
+const modalNote = document.getElementById("project-modal-note");
 
 let lastFocusedElement = null;
 
@@ -398,6 +412,16 @@ function openProjectModal(projectId, triggerElement) {
 
   fillModalList(modalFeatures, project.features);
   fillModalList(modalLearning, project.learning);
+ 
+  // Show the case study only for projects that have one.
+  if (modalCaseStudy && modalHow && modalChoices && modalNote && project.caseStudy) {
+    modalHow.textContent = project.caseStudy.how;
+    modalChoices.textContent = project.caseStudy.choices;
+    modalNote.textContent = project.caseStudy.note;
+    modalCaseStudy.hidden = false;
+  } else if (modalCaseStudy) {
+    modalCaseStudy.hidden = true;
+  }
 
   // Create the source link safely.
   modalLinks.replaceChildren();

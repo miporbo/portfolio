@@ -1035,6 +1035,18 @@ html[data-theme="light"] .project-modal-panel {
   line-height: 1.4;
   margin: 24px 0 12px;
 }
+ 
+.project-modal-casestudy p {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.8;
+  margin-bottom: 14px;
+  overflow-wrap: anywhere;
+}
+ 
+.project-modal-casestudy p strong {
+  color: var(--cyan);
+}
 
 .project-modal-panel ul {
   list-style: none;

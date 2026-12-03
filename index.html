@@ -356,35 +356,12 @@
       </div>
     </section>
  
-    <!-- GITHUB SECTION -->
-    <section id="github" class="section reveal">
-      <p class="idx">04 // GITHUB</p>
-      <h2>Proof of work, live from GitHub.</h2>
-      <div class="cards github-cards">
-        <article class="card github-card">
-          <p class="tag">stats · live</p>
-          <h3>GitHub stats</h3>
-          <img class="github-img" src="https://github-readme-stats.vercel.app/api?username=miporbo&amp;show_icons=true&amp;theme=transparent&amp;bg_color=05070c&amp;title_color=00f0ff&amp;text_color=e8f1ff&amp;icon_color=00f0ff&amp;border_color=00f0ff38" alt="GitHub stats for miporbo: total stars, commits, pull requests and contributions" loading="lazy" />
-        </article>
-        <article class="card github-card">
-          <p class="tag">languages · live</p>
-          <h3>Top languages</h3>
-          <img class="github-img" src="https://github-readme-stats.vercel.app/api/top-langs/?username=miporbo&amp;layout=compact&amp;theme=transparent&amp;bg_color=05070c&amp;title_color=00f0ff&amp;text_color=e8f1ff&amp;border_color=00f0ff38" alt="Most used programming languages for miporbo" loading="lazy" />
-        </article>
-        <article class="card github-card">
-          <p class="tag">streak · live</p>
-          <h3>Contribution streak</h3>
-          <img class="github-img" src="https://github-readme-streak-stats.herokuapp.com/?user=miporbo&amp;theme=transparent&amp;background=05070c&amp;ring=00f0ff&amp;fire=ffd43b&amp;currStreakLabel=00f0ff&amp;sideNums=e8f1ff&amp;sideLabels=8aa0b8&amp;dates=8aa0b8" alt="GitHub contribution streak for miporbo" loading="lazy" />
-        </article>
-      </div>
-    </section>
-
     <!-- BLOG HIDDEN 2026-12-03: section + nav Blog link hidden until Porbo starts writing.
          To bring it back: remove the hidden attribute from <section id="blog">
-         and from the Blog link in the nav. Numbering now: Work 03, GitHub 04,
-         Experience 05, Services 06, Contact 07; Blog keeps its 04 // BLOG
-         number, so when it returns, renumber Blog / GitHub / Experience /
-         Services / Contact in page order. -->
+         and from the Blog link in the nav. Numbering now: Work 03,
+         Experience 04, Services 05, Contact 06; Blog keeps its 04 // BLOG
+         number, so when it returns, renumber Blog / Experience / Services /
+         Contact in page order. -->
     <section id="blog" class="section" hidden>
       <p class="idx">04 // BLOG</p>
       <h2>Notes from the interpreter.</h2>
@@ -399,7 +376,7 @@
 
     <!-- EXPERIENCE SECTION -->
     <section id="experience" class="section reveal">
-      <p class="idx">05 // EXPERIENCE</p>
+      <p class="idx">04 // EXPERIENCE</p>
       <h2>Logs of where I have been.</h2>
       <div class="timeline">
         <article class="tl-item">
@@ -431,7 +408,7 @@
 
     <!-- SERVICES SECTION -->
     <section id="services" class="section reveal">
-      <p class="idx">06 // SERVICES</p>
+      <p class="idx">05 // SERVICES</p>
       <h2>What I can build for you.</h2>
       <div class="cards services-cards">
         <article class="card service">
@@ -460,7 +437,7 @@
     </section>
     <!-- CONTACT SECTION -->
     <section id="contact" class="section contact">
-      <p class="idx">07 // CONTACT</p>
+      <p class="idx">06 // CONTACT</p>
       <h2>Let's compile something together.</h2>
       <p class="lead">Open for internships, freelance, and weird Python experiments.</p>
       <div class="cta">
@@ -483,7 +460,7 @@
           <span>Message</span>
           <textarea name="message" required rows="5" placeholder="Hello Porbo, ..."></textarea>
         </label>
-        <input type="text" name="_gotcha" class="form-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <input type="text" name="_gotcha" class="form-gotcha" tabindex="-1" autocomplete="off" />
         <button class="btn btn-primary form-submit" id="form-submit" type="submit">send_message()</button>
         <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
       </form>
@@ -533,7 +510,6 @@
       <a href="#about">About</a>
       <a href="#stack">Stack</a>
       <a href="#work">Work</a>
-      <a href="#github">GitHub</a>
       <a href="#experience">Experience</a>
       <a href="#services">Services</a>
       <a href="#contact">Contact</a>
@@ -543,6 +519,6 @@
   <!-- Back to top button -->
   <button id="to-top" class="to-top" aria-label="Back to top">↑</button>
  
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

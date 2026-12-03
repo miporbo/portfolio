@@ -591,6 +591,28 @@ h2 {
   letter-spacing: .14em;
 }
 
+/* ---------- About photo (added 2026-12-03) ----------
+   Terminal-styled photo card. Tilt comes from --tx / --ty set by
+   script.js (same system as the hero terminals). */
+.about-photo {
+  margin: 28px 0 0;
+  max-width: 320px;
+}
+
+.about-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.about-photo figcaption {
+  padding: 10px 14px 12px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+  border-top: 1px solid var(--line);
+}
+
 /* ---------- Skill Chips ---------- */
 
 .chips {
@@ -1647,7 +1669,14 @@ body.fx-3d-on .card.project .card-icon {
 /* Hero terminal: gentle parallax, --tx / --ty set by script.js. */
 body.fx-3d-on .terminal {
   transform: perspective(1000px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
-  transition: transform .25s ease-out;
+  transition: transform .15s ease-out;
+  will-change: transform;
+}
+
+/* Interactive hero terminal: same tilt as the code panel. */
+body.fx-3d-on #hero-terminal {
+  transform: perspective(1000px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg));
+  transition: transform .15s ease-out;
   will-change: transform;
 }
 
@@ -1661,6 +1690,7 @@ body.fx-3d-on .chips span {
   body.fx-3d-on .card.project,
   body.fx-3d-on .card.service,
   body.fx-3d-on .terminal,
+  body.fx-3d-on #hero-terminal,
   body.fx-3d-on .chips span {
     transform: none !important;
   }
@@ -1784,7 +1814,7 @@ body.fx-depth-on .hero-copy {
    when both classes are on: tilt vars kept, parallax added. */
 body.fx-depth-on .terminal {
   transform: perspective(1000px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translate3d(calc(var(--hx, 0px) * -1), calc(var(--hy, 0px) * -1), 0);
-  transition: transform .25s ease-out;
+  transition: transform .15s ease-out;
   will-change: transform;
 }
 

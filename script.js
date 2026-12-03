@@ -802,8 +802,11 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const cards = Array.from(document.querySelectorAll(".card.project, .card.service"));
-  const terminal = document.querySelector(".terminal");
-  const hero = document.querySelector(".hero");
+  const heroTerminals = [
+    document.querySelector(".hero .terminal"),
+    document.getElementById("hero-terminal"),
+  ].filter(Boolean);
+  const photoFigure = document.querySelector(".about-photo");
   const chips = Array.from(document.querySelectorAll(".chips span"));
 
   // Max tilt: the old slider's maximum (1.5x).
@@ -816,15 +819,16 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
 
   function resetAll() {
     cards.forEach((card) => resetVars(card, ["--rx", "--ry"]));
-    if (terminal) resetVars(terminal, ["--tx", "--ty"]);
+    heroTerminals.forEach((term) => resetVars(term, ["--tx", "--ty"]));
+    if (photoFigure) resetVars(photoFigure, ["--tx", "--ty"]);
     chips.forEach((chip) => resetVars(chip, ["--cx", "--cy"]));
   }
 
   // Tilt from pointer position: -max..max degrees.
   function tiltFromEvent(el, event, max, rxName, ryName) {
     const rect = el.getBoundingClientRect();
-    const px = (event.clientX - rect.left) / rect.width - 0.5;
-    const py = (event.clientY - rect.top) / rect.height - 0.5;
+    const px = Math.max(-0.5, Math.min(0.5, (event.clientX - rect.left) / rect.width - 0.5));
+    const py = Math.max(-0.5, Math.min(0.5, (event.clientY - rect.top) / rect.height - 0.5));
     el.style.setProperty(ryName, `${(px * 2 * max * strength).toFixed(2)}deg`);
     el.style.setProperty(rxName, `${(-py * 2 * max * strength).toFixed(2)}deg`);
   }
@@ -841,11 +845,22 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
       card.addEventListener("pointerleave", () => resetVars(card, ["--rx", "--ry"]));
     });
 
-    if (hero && terminal) {
-      hero.addEventListener("pointermove", (event) => {
-        tiltFromEvent(terminal, event, 4, "--tx", "--ty");
+    // Tilt follows the pointer over each terminal itself. The old
+    // code listened on the whole hero but measured against the
+    // terminal's rect, so a mouse over the hero copy swung the
+    // panel to +/-20deg. Clamped in tiltFromEvent as well.
+    heroTerminals.forEach((term) => {
+      term.addEventListener("pointermove", (event) => {
+        tiltFromEvent(term, event, 4, "--tx", "--ty");
       });
-      hero.addEventListener("pointerleave", () => resetVars(terminal, ["--tx", "--ty"]));
+      term.addEventListener("pointerleave", () => resetVars(term, ["--tx", "--ty"]));
+    });
+
+    if (photoFigure) {
+      photoFigure.addEventListener("pointermove", (event) => {
+        tiltFromEvent(photoFigure, event, 4, "--tx", "--ty");
+      });
+      photoFigure.addEventListener("pointerleave", () => resetVars(photoFigure, ["--tx", "--ty"]));
     }
 
     chips.forEach((chip) => {

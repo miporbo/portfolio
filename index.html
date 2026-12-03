@@ -84,6 +84,8 @@
       <a href="#about">About</a>
       <a href="#stack">Stack</a>
       <a href="#work">Work</a>
+      <a href="#experience">Experience</a>
+      <a href="#services">Services</a>
       <a href="#blog" hidden>Blog</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -380,8 +382,9 @@
     <!-- BLOG HIDDEN 2026-12-03: section + nav Blog link hidden until Porbo starts writing.
          To bring it back: remove the hidden attribute from <section id="blog">
          and from the Blog link in the nav. Numbering now: Work 03, GitHub 04,
-         Contact 05; Blog keeps its 04 // BLOG number, so when it returns,
-         renumber Blog / GitHub / Contact in page order. -->
+         Experience 05, Services 06, Contact 07; Blog keeps its 04 // BLOG
+         number, so when it returns, renumber Blog / GitHub / Experience /
+         Services / Contact in page order. -->
     <section id="blog" class="section" hidden>
       <p class="idx">04 // BLOG</p>
       <h2>Notes from the interpreter.</h2>
@@ -393,10 +396,71 @@
         </article>
       </div>
     </section>
- 
+
+    <!-- EXPERIENCE SECTION -->
+    <section id="experience" class="section reveal">
+      <p class="idx">05 // EXPERIENCE</p>
+      <h2>Logs of where I have been.</h2>
+      <div class="timeline">
+        <article class="tl-item">
+          <p class="tl-time">Dec 2026 — Present</p>
+          <div class="tl-body">
+            <h3>Behavioral Productivity Intern</h3>
+            <p class="tl-place">Excelerate — Sub-team 1</p>
+            <p>Working with a remote team on productivity and behavior. Weekly action meetings with sub-team 1.</p>
+          </div>
+        </article>
+        <article class="tl-item">
+          <p class="tl-time">2025 — 2030 · 3rd semester</p>
+          <div class="tl-body">
+            <h3>Diploma in Computer Technology</h3>
+            <p class="tl-place">Dhaka Polytechnic Institute</p>
+            <p>Learning computer technology, now in 3rd semester. Focus: programming, automation and APIs.</p>
+          </div>
+        </article>
+        <article class="tl-item">
+          <p class="tl-time">2025 · GPA 4.00</p>
+          <div class="tl-body">
+            <h3>SSC — Science</h3>
+            <p class="tl-place">Boalmari George Academy · Dhaka Board</p>
+            <p>Finished SSC in Science with GPA 4.00.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="section reveal">
+      <p class="idx">06 // SERVICES</p>
+      <h2>What I can build for you.</h2>
+      <div class="cards services-cards">
+        <article class="card service">
+          <p class="tag">service · cli</p>
+          <h3 class="service-cmd">$ build_cli_tool</h3>
+          <p>Small terminal programs built to order: calculators, quiz games, to-do lists, password tools.</p>
+          <p>Simple, fast, no install needed. Clean code with input checks and file saving.</p>
+        </article>
+        <article class="card service">
+          <p class="tag">service · automation</p>
+          <h3 class="service-cmd">$ automate_files</h3>
+          <p>Scripts that organize files, read and write data, and turn messy text or CSV files into clean reports.</p>
+          <p>One small daily task, done by a script instead of by hand.</p>
+        </article>
+        <article class="card service">
+          <p class="tag">service · python</p>
+          <h3 class="service-cmd">$ solve_with_python</h3>
+          <p>Small Python scripts for everyday problems: expense lists, organizers, simple trackers.</p>
+          <p>I start from your exact steps, then build the script around them.</p>
+        </article>
+      </div>
+      <p class="services-note">Web apps and machine learning are not offered yet — I am learning APIs and automation now.</p>
+      <div class="cta services-cta">
+        <a class="btn btn-primary" href="#contact">tell_me_your_task()</a>
+      </div>
+    </section>
     <!-- CONTACT SECTION -->
     <section id="contact" class="section contact">
-      <p class="idx">05 // CONTACT</p>
+      <p class="idx">07 // CONTACT</p>
       <h2>Let's compile something together.</h2>
       <p class="lead">Open for internships, freelance, and weird Python experiments.</p>
       <div class="cta">
@@ -470,6 +534,8 @@
       <a href="#stack">Stack</a>
       <a href="#work">Work</a>
       <a href="#github">GitHub</a>
+      <a href="#experience">Experience</a>
+      <a href="#services">Services</a>
       <a href="#contact">Contact</a>
     </nav>
   </footer>

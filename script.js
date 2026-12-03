@@ -693,14 +693,14 @@ if (!("IntersectionObserver" in window)) {
 }
 
 /* ---------- 3D TILT (added 2026-12-03, controls removed same day) ----------
-   Light 3D, always on at max tilt: project-card tilt, hero terminal
+   Light 3D, always on at max tilt: project + service card tilt, hero terminal
    parallax, skill-chip tilt. No buttons: tilt is always on, except
    for reduced-motion users, who get the flat look. If this whole
    block is deleted, the site works exactly as before. */
 (function () {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
-  const cards = Array.from(document.querySelectorAll(".card.project"));
+  const cards = Array.from(document.querySelectorAll(".card.project, .card.service"));
   const terminal = document.querySelector(".terminal");
   const hero = document.querySelector(".hero");
   const chips = Array.from(document.querySelectorAll(".chips span"));

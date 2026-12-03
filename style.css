@@ -1598,6 +1598,135 @@ body.fx-3d-on .chips span {
   }
 }
 
+/* ===== Interactive hero terminal + cursor spotlight + hero depth (added 2026-12-03) =====
+   Zero-bundle polish: a typeable terminal in the hero, a faint cursor
+   spotlight, and a few px of mouse parallax on the hero. All motion is
+   transform/opacity only. Spotlight + parallax are off on touch and for
+   reduced-motion users (guards below + JS checks). */
+
+/* --- Cursor spotlight: fixed, pointer-events none, cyan radial glow. --- */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(320px circle at var(--sx, 50%) var(--sy, 50%), rgba(0, 240, 255, .07), transparent 65%);
+  opacity: 0;
+  transition: opacity .4s ease;
+}
+
+body.spotlight-on .spotlight {
+  opacity: 1;
+}
+
+@media (pointer: coarse) {
+  .spotlight {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight {
+    display: none;
+  }
+}
+
+/* --- Interactive hero terminal: same look as the static code panel. --- */
+.hero-terminal {
+  grid-column: 1 / -1;
+  background: rgba(8, 12, 20, .85);
+  border: 1px solid var(--line);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 212, 59, .08);
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+
+html[data-theme="light"] .hero-terminal {
+  background: rgba(255, 255, 255, .85);
+}
+
+.hero-terminal:focus-within {
+  border-color: var(--cyan);
+}
+
+.hero-term-output {
+  padding: 14px 16px 4px;
+  min-height: 98px;
+  max-height: 180px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.hero-term-output p {
+  margin: 0 0 2px;
+  overflow-wrap: anywhere;
+}
+
+.hero-term-echo {
+  color: var(--cyan);
+}
+
+.hero-term-err {
+  color: #ff7a72;
+}
+
+html[data-theme="light"] .hero-term-err {
+  color: #c92a2a;
+}
+
+.hero-term-hint {
+  padding: 2px 16px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hero-term-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px 16px;
+}
+
+.hero-term-prompt {
+  color: var(--cyan);
+  font-size: 14px;
+}
+
+.hero-term-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--text);
+  font-family: var(--font-m);
+  font-size: 14px;
+  caret-color: var(--cyan);
+}
+
+/* --- Hero depth: heading and code panel drift a few px apart. --- */
+body.fx-depth-on .hero-copy {
+  transform: translate3d(var(--hx, 0px), var(--hy, 0px), 0);
+  transition: transform .3s ease-out;
+  will-change: transform;
+}
+
+/* Same specificity as the tilt rule above, later in the file, so it wins
+   when both classes are on: tilt vars kept, parallax added. */
+body.fx-depth-on .terminal {
+  transform: perspective(1000px) rotateX(var(--tx, 0deg)) rotateY(var(--ty, 0deg)) translate3d(calc(var(--hx, 0px) * -1), calc(var(--hy, 0px) * -1), 0);
+  transition: transform .25s ease-out;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.fx-depth-on .hero-copy,
+  body.fx-depth-on .terminal {
+    transform: none !important;
+  }
+}
+
 /* ===== Dec 03 updates: showcase polish (added 2026-12-03) =====
    Work stats line, mini terminal output previews on project cards,
    staggered card fade-in, stronger hover glow. */

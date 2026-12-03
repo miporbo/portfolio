@@ -70,6 +70,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="spotlight" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="bg-grid"></div>
   <div class="orb orb-a"></div>
@@ -147,6 +148,21 @@
     me = Engineer()
     print(me.mission())</code></pre>
       </aside>
+ 
+      <div class="hero-terminal" id="hero-terminal">
+        <div class="term-bar">
+          <span class="dot d-red"></span>
+          <span class="dot d-yellow"></span>
+          <span class="dot d-green"></span>
+          <span class="term-title">porbo@pyos: ~</span>
+        </div>
+        <div class="hero-term-output" id="hero-term-output" role="log" aria-live="polite"></div>
+        <p class="hero-term-hint">type 'help' and press Enter</p>
+        <form class="hero-term-form" id="hero-term-form">
+          <label class="hero-term-prompt" for="hero-term-input">$</label>
+          <input id="hero-term-input" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" aria-label="Type a terminal command, for example help" placeholder="help" />
+        </form>
+      </div>
  
       <!-- Scroll down indicator -->
       <a href="#about" class="scroll-down" aria-label="Scroll down">

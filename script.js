@@ -756,6 +756,153 @@ if (!("IntersectionObserver" in window)) {
   }
 })();
 
+/* ---------- INTERACTIVE HERO TERMINAL (added 2026-12-03) ----------
+   A real typeable terminal in the hero. Vanilla JS, no libraries.
+   Commands: help, about, projects, skills, experience, services,
+   contact, theme, clear, sudo. Output prints instantly (no auto-
+   typing), so reduced-motion users get the same experience. */
+(function () {
+  const terminal = document.getElementById("hero-terminal");
+  const form = document.getElementById("hero-term-form");
+  const input = document.getElementById("hero-term-input");
+  const output = document.getElementById("hero-term-output");
+  if (!terminal || !form || !input || !output) return;
+
+  function print(text, cls) {
+    const line = document.createElement("p");
+    if (cls) line.className = cls;
+    line.textContent = text;
+    output.appendChild(line);
+    output.scrollTop = output.scrollHeight;
+  }
+
+  const commands = {
+    help: [
+      "commands: about · projects · skills · experience · services · contact",
+      "theme switches light / dark · clear wipes the screen · sudo is a joke"
+    ],
+    about: [
+      "Md. Majharul Islam Porbo — Python-focused builder.",
+      "3rd semester, Computer Technology, Dhaka Polytechnic Institute."
+    ],
+    projects: [
+      "01 Grade Calculator · 02 Quiz Game · 03 To-Do App",
+      "04 Number Guessing Game · 05 Password Generator",
+      "All Python CLI — see #work for details."
+    ],
+    skills: [
+      "Python · FastAPI · Django · Flask · Pandas · NumPy",
+      "SQL · Git · Linux · REST APIs · HTML/CSS · Automation"
+    ],
+    experience: [
+      "Dec 2026 — Present: Behavioral Productivity Intern, Excelerate.",
+      "2025 — 2030: Diploma in Computer Technology, Dhaka Polytechnic."
+    ],
+    services: [
+      "$ build_cli_tool · $ automate_files · $ solve_with_python",
+      "Tell me your task — see #services."
+    ],
+    contact: [
+      "miporbo@gmail.com",
+      "github.com/miporbo · linkedin.com/in/miporbo"
+    ],
+    sudo: [
+      "sudo: permission denied — Porbo is the only admin here."
+    ]
+  };
+
+  print("PY//OS shell — type 'help' and press Enter.");
+
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const raw = input.value;
+    const cmd = raw.trim().toLowerCase();
+    if (cmd) print("$ " + raw.trim(), "hero-term-echo");
+    input.value = "";
+    if (!cmd) return;
+    if (cmd === "clear") {
+      output.textContent = "";
+      return;
+    }
+    if (cmd === "theme") {
+      const btn = document.getElementById("theme-toggle");
+      if (btn) btn.click();
+      print("theme: " + document.documentElement.getAttribute("data-theme"));
+      return;
+    }
+    if (commands[cmd]) {
+      commands[cmd].forEach((line) => print(line));
+      return;
+    }
+    print("command not found: " + cmd, "hero-term-err");
+    print("type 'help' to see the commands.");
+  });
+
+  // Tap anywhere on the terminal to focus the input (mobile friendly).
+  terminal.addEventListener("click", () => {
+    input.focus();
+  });
+})();
+
+/* ---------- CURSOR SPOTLIGHT (added 2026-12-03) ----------
+   A faint cyan glow that follows the mouse. Fine pointers only,
+   off for reduced motion. pointer-events: none in CSS, so it never
+   blocks clicks or text selection. */
+(function () {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  if (reduceMotion || !finePointer) return;
+
+  let raf = null;
+  let latest = null;
+  function apply() {
+    raf = null;
+    if (!latest) return;
+    document.documentElement.style.setProperty("--sx", latest.clientX + "px");
+    document.documentElement.style.setProperty("--sy", latest.clientY + "px");
+    document.body.classList.add("spotlight-on");
+  }
+  window.addEventListener("pointermove", (event) => {
+    latest = event;
+    if (!raf) raf = requestAnimationFrame(apply);
+  }, { passive: true });
+})();
+
+/* ---------- HERO DEPTH PARALLAX (added 2026-12-03) ----------
+   The hero heading and the code panel drift a few px in opposite
+   directions as the mouse moves. Transform-only, fine pointers
+   only, off for reduced motion. The existing 3D tilt is untouched. */
+(function () {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const finePointer = window.matchMedia("(pointer: fine)").matches;
+  if (reduceMotion || !finePointer) return;
+
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+  document.body.classList.add("fx-depth-on");
+
+  let raf = null;
+  let latest = null;
+  function apply() {
+    raf = null;
+    if (!latest) return;
+    const rect = hero.getBoundingClientRect();
+    const px = (latest.clientX - rect.left) / rect.width - 0.5;
+    const py = (latest.clientY - rect.top) / rect.height - 0.5;
+    hero.style.setProperty("--hx", (px * 12).toFixed(1) + "px");
+    hero.style.setProperty("--hy", (py * 12).toFixed(1) + "px");
+  }
+  hero.addEventListener("pointermove", (event) => {
+    latest = event;
+    if (!raf) raf = requestAnimationFrame(apply);
+  });
+  hero.addEventListener("pointerleave", () => {
+    latest = null;
+    hero.style.setProperty("--hx", "0px");
+    hero.style.setProperty("--hy", "0px");
+  });
+})();
+
 /* ---------- CONTACT FORM (added 2026-12-03) ----------
    Sends to Formspree with fetch so the page never navigates
    away. Shows a success or error message on the page, and the

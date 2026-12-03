@@ -8,8 +8,48 @@
   --yellow: #ffd43b;
   --text: #e8f1ff;
   --muted: #8aa0b8;
-  --font-d: "Syne", sans-serif;
-  --font-m: "IBM Plex Mono", monospace;
+  --font-d: "Syne", "Syne-fallback", "Syne-fallback-wide", sans-serif;
+  --font-m: "IBM Plex Mono", "Plex-fallback", monospace;
+}
+
+/* ---------- Font fallbacks: metric overrides ----------
+   Webfont swap (display=swap + non-blocking stylesheet) shifted the hero
+   (Lighthouse CLS 0.124 mobile / 0.182 desktop). These local() faces make
+   the fallback fonts occupy the same space as the webfonts, so the swap
+   no longer moves text. Values measured from the real woff2 files:
+   Syne ascent 92.5% / descent 27.5%; IBM Plex Mono 102.5% / 27.5%;
+   size-adjust = webfont avg advance / fallback avg advance. */
+@font-face {
+  font-family: "Syne-fallback";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("Arial"), local("Helvetica Neue"), local("Helvetica"), local("Liberation Sans"), local("Roboto");
+  ascent-override: 92.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+  size-adjust: 97.91%;
+}
+
+@font-face {
+  font-family: "Syne-fallback-wide";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("DejaVu Sans");
+  ascent-override: 92.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+  size-adjust: 85.23%;
+}
+
+@font-face {
+  font-family: "Plex-fallback";
+  font-style: normal;
+  font-weight: 100 900;
+  src: local("Courier New"), local("Liberation Mono"), local("Menlo"), local("Monaco"), local("DejaVu Sans Mono");
+  ascent-override: 102.5%;
+  descent-override: 27.5%;
+  line-gap-override: 0%;
+  size-adjust: 99.98%;
 }
 
 html[data-theme="light"] {

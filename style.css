@@ -2174,3 +2174,9 @@ html[data-theme="light"] .avail-badge i {
     opacity: 0;
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-cursor {
+    animation: none;
+  }
+}

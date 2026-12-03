@@ -397,7 +397,7 @@ function demoStop() {
 function demoTick() {
   demoTimer = null;
   if (!modalSample || demoIndex >= demoLines.length) {
-    demoCursor.remove();
+    // Typing is done: leave the cursor blinking after the last line.
     return;
   }
   if (document.hidden) {
@@ -422,6 +422,10 @@ function demoStart() {
   // is the exact min-height to hold). Reduced motion keeps the full
   // text and never starts the timer.
   modalSample.textContent = demoCurrentSample;
+  if (demoReduceMotion) {
+    // Static cursor only: no blinking when reduced motion is on.
+    modalSample.appendChild(demoCursor);
+  }
   modalOutputPre.style.minHeight = modalOutputPre.offsetHeight + "px";
   if (demoReduceMotion) return;
   modalSample.textContent = "";

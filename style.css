@@ -2084,3 +2084,93 @@ html[data-theme="light"] .avail-badge i {
     box-shadow: none;
   }
 }
+
+/* ---------- Now card (added 2026-12-03, batch 4) ---------- */
+.now-card {
+  margin-top: 28px;
+}
+
+.now-body {
+  padding: 16px 16px 18px;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.now-title {
+  margin-bottom: 10px;
+  color: var(--text);
+  font-family: var(--font-m);
+}
+
+.now-title .now-prompt {
+  color: var(--cyan);
+}
+
+.now-date {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.now-list {
+  list-style: none;
+  display: grid;
+  gap: 8px;
+}
+
+.now-list li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.now-list li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--cyan);
+}
+
+.now-list a {
+  color: var(--cyan);
+}
+
+/* ---------- Modal sample demo (added 2026-12-03, batch 4) ---------- */
+.sample-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.demo-replay {
+  flex: none;
+  background: none;
+  border: 1px solid var(--line);
+  color: var(--cyan);
+  font-family: var(--font-m);
+  font-size: 11px;
+  padding: 4px 10px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.demo-replay:hover,
+.demo-replay:focus-visible {
+  border-color: var(--cyan);
+  background: rgba(0,240,255,.08);
+}
+
+.demo-cursor {
+  color: var(--cyan);
+  animation: demo-blink 1s steps(2, start) infinite;
+}
+
+@keyframes demo-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}

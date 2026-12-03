@@ -369,6 +369,68 @@ const modalNote = document.getElementById("project-modal-note");
 
 let lastFocusedElement = null;
 
+/* ---------- MODAL SAMPLE DEMO (added 2026-12-03, batch 4) ----------
+   The modal's Sample Output plays as a typed terminal demo when the
+   modal opens: the real sample transcript appears line by line, with
+   a blinking cursor and a replay() button. Reduced motion shows the
+   full text at once. The timer pauses while the tab is hidden, and
+   stops when the modal closes. Height is reserved by measuring the
+   full text once, so the links below never jump. */
+const modalOutputPre = document.getElementById("project-modal-output");
+const modalReplayBtn = document.getElementById("project-modal-replay");
+const demoReduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const demoCursor = document.createElement("span");
+demoCursor.className = "demo-cursor";
+demoCursor.textContent = "\u258b";
+let demoTimer = null;
+let demoLines = [];
+let demoIndex = 0;
+let demoCurrentSample = "";
+
+function demoStop() {
+  if (demoTimer !== null) {
+    clearTimeout(demoTimer);
+    demoTimer = null;
+  }
+}
+
+function demoTick() {
+  demoTimer = null;
+  if (!modalSample || demoIndex >= demoLines.length) {
+    demoCursor.remove();
+    return;
+  }
+  if (document.hidden) {
+    demoTimer = setTimeout(demoTick, 300);
+    return;
+  }
+  demoCursor.remove();
+  const last = demoIndex === demoLines.length - 1;
+  modalSample.appendChild(document.createTextNode(demoLines[demoIndex] + (last ? "" : "\n")));
+  modalSample.appendChild(demoCursor);
+  demoIndex++;
+  demoTimer = setTimeout(demoTick, 130);
+}
+
+function demoStart() {
+  demoStop();
+  if (!modalSample || !modalOutputPre) return;
+  demoLines = demoCurrentSample.split("\n");
+  // Reserve the height first: render the full text, measure it, then
+  // clear it and reveal line by line. The modal is open by now, so
+  // the measure sees the real layout (border-box, so offsetHeight
+  // is the exact min-height to hold). Reduced motion keeps the full
+  // text and never starts the timer.
+  modalSample.textContent = demoCurrentSample;
+  modalOutputPre.style.minHeight = modalOutputPre.offsetHeight + "px";
+  if (demoReduceMotion) return;
+  modalSample.textContent = "";
+  demoIndex = 0;
+  demoTimer = setTimeout(demoTick, 250);
+}
+
+modalReplayBtn?.addEventListener("click", demoStart);
+
 /* Fill a list with project details */
 function fillModalList(listElement, items) {
   if (!listElement) return;
@@ -408,7 +470,7 @@ function openProjectModal(projectId, triggerElement) {
 
   modalTitle.textContent = project.title;
   modalDescription.textContent = project.description;
-  modalSample.textContent = project.sample;
+  demoCurrentSample = project.sample;
 
   fillModalList(modalFeatures, project.features);
   fillModalList(modalLearning, project.learning);
@@ -435,6 +497,7 @@ function openProjectModal(projectId, triggerElement) {
   modalLinks.appendChild(sourceLink);
 
   projectModal.classList.add("is-open");
+  demoStart();
   projectModal.setAttribute("aria-hidden", "false");
   document.body.classList.add("modal-open");
 
@@ -448,6 +511,8 @@ function closeProjectModal() {
   }
 
   projectModal.classList.remove("is-open");
+  demoStop();
+  if (modalOutputPre) modalOutputPre.style.minHeight = "";
   projectModal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("modal-open");
 

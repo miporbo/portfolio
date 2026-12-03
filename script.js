@@ -802,10 +802,9 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finePointer = window.matchMedia("(pointer: fine)").matches;
   const cards = Array.from(document.querySelectorAll(".card.project, .card.service"));
-  const heroTerminals = [
-    document.querySelector(".hero .terminal"),
-    document.getElementById("hero-terminal"),
-  ].filter(Boolean);
+  const hero = document.querySelector(".hero");
+  const codePanel = document.querySelector(".hero .terminal");
+  const heroTerminals = [codePanel, document.getElementById("hero-terminal")].filter(Boolean);
   const photoFigure = document.querySelector(".about-photo");
   const chips = Array.from(document.querySelectorAll(".chips span"));
 
@@ -845,16 +844,31 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
       card.addEventListener("pointerleave", () => resetVars(card, ["--rx", "--ry"]));
     });
 
-    // Tilt follows the pointer over each terminal itself. The old
-    // code listened on the whole hero but measured against the
-    // terminal's rect, so a mouse over the hero copy swung the
-    // panel to +/-20deg. Clamped in tiltFromEvent as well.
-    heroTerminals.forEach((term) => {
-      term.addEventListener("pointermove", (event) => {
-        tiltFromEvent(term, event, 4, "--tx", "--ty");
+    // Code panel: track the pointer across the WHOLE hero, so the
+    // panel answers even when the mouse is over the hero copy
+    // (most of the hero — with panel-only listeners the tilt
+    // looked dead there). px/py are measured against the panel's
+    // rect and CLAMPED in tiltFromEvent, so the panel can never
+    // swing past +/-6deg (max 4 x strength 1.5): the old -16deg
+    // swing came from the missing clamp, not from the hero-wide
+    // listener. Mouse over the far-left copy pins the panel at
+    // -6deg; crossing the panel sweeps it to +6deg.
+    if (hero && codePanel) {
+      hero.addEventListener("pointermove", (event) => {
+        tiltFromEvent(codePanel, event, 4, "--tx", "--ty");
       });
-      term.addEventListener("pointerleave", () => resetVars(term, ["--tx", "--ty"]));
-    });
+      hero.addEventListener("pointerleave", () => resetVars(codePanel, ["--tx", "--ty"]));
+    }
+
+    // Interactive terminal: same tilt, following the pointer over
+    // the terminal itself.
+    const interactiveTerm = document.getElementById("hero-terminal");
+    if (interactiveTerm) {
+      interactiveTerm.addEventListener("pointermove", (event) => {
+        tiltFromEvent(interactiveTerm, event, 4, "--tx", "--ty");
+      });
+      interactiveTerm.addEventListener("pointerleave", () => resetVars(interactiveTerm, ["--tx", "--ty"]));
+    }
 
     if (photoFigure) {
       photoFigure.addEventListener("pointermove", (event) => {

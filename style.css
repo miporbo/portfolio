@@ -1653,3 +1653,58 @@ html[data-theme="light"] .form-field textarea {
 .form-status.error {
   color: #ff7a7a;
 }
+
+/* ===== GitHub stats + availability badge (added 2026-12-03) ===== */
+.github-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.github-card h3 {
+  margin-bottom: 14px;
+}
+
+.github-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 120px;
+  margin-top: auto;
+  background: rgba(0, 0, 0, .25);
+}
+
+html[data-theme="light"] .github-img {
+  background: rgba(0, 60, 70, .06);
+}
+
+.avail-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: #39ff9c;
+  font-size: 11px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.avail-badge i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #39ff9c;
+  box-shadow: 0 0 8px #39ff9c;
+  animation: blink 1.8s infinite;
+}
+
+html[data-theme="light"] .avail-badge {
+  color: #0a7a4a;
+}
+
+html[data-theme="light"] .avail-badge i {
+  background: #0a7a4a;
+  box-shadow: 0 0 8px rgba(10, 122, 74, .6);
+}

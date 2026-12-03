@@ -1517,3 +1517,75 @@ body.fx-3d-on .chips span {
     transform: none !important;
   }
 }
+
+/* ===== Dec 03 updates: showcase polish (added 2026-12-03) =====
+   Work stats line, mini terminal output previews on project cards,
+   staggered card fade-in, stronger hover glow. */
+
+.work-stats {
+  margin: -6px 0 20px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .12em;
+}
+
+.work-stats span + span::before {
+  content: "\00b7";
+  margin: 0 10px;
+  color: var(--cyan);
+}
+
+.card.project .term-preview {
+  background: rgba(0, 0, 0, .35);
+  border: 1px solid var(--line);
+  border-left: 2px solid var(--cyan);
+  padding: 9px 12px;
+  font-family: var(--font-m);
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7dffc1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: 16px;
+}
+
+.card.project .term-preview .term-prompt {
+  color: var(--cyan);
+  margin-right: 8px;
+}
+
+html[data-theme="light"] .card.project .term-preview {
+  background: rgba(0, 60, 70, .06);
+  color: #0a6b4a;
+}
+
+/* Staggered fade-in for project cards (opacity only, so the 3D tilt transform is untouched). */
+.carousel-track .card.project {
+  animation: cardIn .6s ease both;
+}
+
+.carousel-track .card.project:nth-child(2) { animation-delay: .08s; }
+.carousel-track .card.project:nth-child(3) { animation-delay: .16s; }
+.carousel-track .card.project:nth-child(4) { animation-delay: .24s; }
+.carousel-track .card.project:nth-child(5) { animation-delay: .32s; }
+
+@keyframes cardIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Stronger hover glow on project cards (tilt still comes from the 3D rules). */
+.card.project:hover {
+  box-shadow: 0 16px 48px rgba(0, 240, 255, .18), 0 0 0 1px rgba(0, 240, 255, .25);
+}
+
+.card.project:hover .term-preview {
+  border-left-color: var(--yellow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track .card.project {
+    animation: none;
+  }
+}

@@ -547,6 +547,72 @@ if (carouselTrack && carouselPrev && carouselNext) {
 
   window.addEventListener("resize", updateCarousel);
   updateCarousel();
+
+  /* ---------- AUTO-ADVANCE (added 2026-12-03) ----------
+     One card every 2s. Pauses on hover/focus, when the tab is
+     hidden, when the carousel is off-screen, and for reduced
+     motion. Any manual Prev/Next click restarts the 2s timer. */
+  const AUTO_MS = 2000;
+  const carouselWrap = document.getElementById("project-carousel");
+  let autoTimer = null;
+  let autoPaused = false;
+  let carouselInView = false;
+
+  function stopAuto() {
+    if (autoTimer !== null) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (reduceMotion.matches || autoPaused || document.hidden || !carouselInView) return;
+    autoTimer = setInterval(() => {
+      const maxScroll = carouselTrack.scrollWidth - carouselTrack.clientWidth;
+      if (carouselTrack.scrollLeft >= maxScroll - 2) {
+        carouselTrack.scrollTo({
+          left: 0,
+          behavior: reduceMotion.matches ? "auto" : "smooth"
+        });
+      } else {
+        moveCarousel(1);
+      }
+    }, AUTO_MS);
+  }
+
+  if (carouselWrap) {
+    carouselWrap.addEventListener("pointerenter", () => { autoPaused = true; stopAuto(); });
+    carouselWrap.addEventListener("pointerleave", () => { autoPaused = false; startAuto(); });
+    carouselWrap.addEventListener("focusin", () => { autoPaused = true; stopAuto(); });
+    carouselWrap.addEventListener("focusout", () => { autoPaused = false; startAuto(); });
+
+    if ("IntersectionObserver" in window) {
+      const carouselObserver = new IntersectionObserver(
+        (entries) => {
+          carouselInView = entries[0].isIntersecting;
+          if (carouselInView) startAuto();
+          else stopAuto();
+        },
+        { threshold: 0.1 }
+      );
+      carouselObserver.observe(carouselWrap);
+    } else {
+      carouselInView = true;
+    }
+  } else {
+    carouselInView = true;
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) stopAuto();
+    else startAuto();
+  });
+
+  carouselPrev.addEventListener("click", startAuto);
+  carouselNext.addEventListener("click", startAuto);
+
+  startAuto();
 }
 
 /* ---------- SCROLL REVEAL ANIMATION ---------- */

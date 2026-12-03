@@ -1474,6 +1474,56 @@ body.cursor-enabled input {
   }
 }
 
+/* ===== Accessibility: skip link + keyboard focus (added 2026-12-03) ===== */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -60px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--cyan);
+  color: var(--bg);
+  font-size: 13px;
+  text-decoration: none;
+  transition: top .2s ease;
+}
+
+.skip-link:focus {
+  top: 12px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+.carousel:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.carousel-hint {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+}
+
+.footer-nav {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.footer-nav a:hover {
+  color: var(--cyan);
+}
+
 /* ===== 3D tilt (added 2026-12-03, controls removed same day) =====
    Light 3D, always on at max tilt: tilt on project cards, hero
    terminal and skill chips. No buttons. Reduced-motion users

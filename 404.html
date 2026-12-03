@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page not found | Md. Majharul Islam Porbo</title>
+  <meta name="description" content="This page does not exist on porbo.cyou." />
+  <meta name="robots" content="noindex" />
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Syne:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-grid"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+
+  <header class="nav">
+    <a class="logo" href="https://porbo.cyou/">PY<span>//OS</span></a>
+    <div class="status"><i></i> ONLINE</div>
+  </header>
+
+  <main>
+    <section class="section">
+      <p class="idx">404 // NOT FOUND</p>
+      <h2>Page not found.</h2>
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="dot d-red"></span>
+          <span class="dot d-yellow"></span>
+          <span class="dot d-green"></span>
+          <span class="term-title">python3 · nexus.py</span>
+        </div>
+        <pre><code><span class="cmt"># 404 — this route does not exist</span>
+<span class="kw">&gt;&gt;&gt;</span> open("<span class="str">page</span>")
+<span class="str">FileNotFoundError</span>: page not found
+<span class="cmt"># the home page is still online</span></code></pre>
+      </div>
+      <div class="cta" style="margin-top: 28px;">
+        <a class="btn btn-primary" href="https://porbo.cyou/">back_home()</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© <span id="y"></span> Md. Majharul Islam Porbo · compiled with Python energy</p>
+    <p class="tiny">Boalmari, Faridpur, Bangladesh &middot; GMT+6</p>
+  </footer>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

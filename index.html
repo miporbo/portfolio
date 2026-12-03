@@ -33,6 +33,30 @@
   <meta name="twitter:title" content="Md. Majharul Islam Porbo | Python Developer" />
   <meta name="twitter:description" content="Futuristic Python developer portfolio — backend, automation, APIs. Clean logic. Future-ready code." />
   <meta name="twitter:image" content="https://porbo.cyou/og-image.png" />
+
+  <!-- Structured data: Person schema so search engines know who Porbo is -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Md. Majharul Islam Porbo",
+    "alternateName": "Porbo",
+    "jobTitle": "Python Developer",
+    "url": "https://porbo.cyou/",
+    "email": "miporbo@gmail.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Boalmari",
+      "addressRegion": "Faridpur",
+      "addressCountry": "Bangladesh"
+    },
+    "sameAs": [
+      "https://github.com/miporbo",
+      "https://www.linkedin.com/in/miporbo"
+    ],
+    "knowsAbout": ["Python", "Automation", "APIs", "Command Line Tools"]
+  }
+  </script>
  
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
@@ -43,12 +67,13 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
   <div class="bg-grid"></div>
   <div class="orb orb-a"></div>
   <div class="orb orb-b"></div>
  
   <header class="nav">
-    <a class="logo" href="#top">PY<span>//OS</span></a>
+    <a class="logo" href="#main">PY<span>//OS</span></a>
  
     <input type="checkbox" id="nav-toggle" hidden />
     <label for="nav-toggle" class="burger" aria-label="Menu">
@@ -70,7 +95,7 @@
     <div class="status"><i></i> ONLINE</div>
   </header>
  
-  <main id="top">
+  <main id="main" tabindex="-1">
     <!-- HERO SECTION -->
     <section class="hero">
       <div class="hero-copy">
@@ -142,6 +167,7 @@
           <li><span>Core</span> Python 3</li>
           <li><span>Direction</span> Backend · Automation</li>
           <li><span>Mode</span> Always compiling</li>
+          <li><span>Location</span> Boalmari, Faridpur, Bangladesh &middot; GMT+6</li>
         </ul>
       </div>
     </section>
@@ -171,7 +197,7 @@
       <p class="idx reveal">03 // WORK</p>
       <h2 class="reveal reveal-delay-1">Selected executions.</h2>
       <p class="work-stats reveal reveal-delay-1"><span>5 projects</span><span>Python 3</span><span>CLI · terminal</span><span>always compiling</span></p>
-      <div class="carousel reveal reveal-delay-1" id="project-carousel">
+      <div class="carousel reveal reveal-delay-1" id="project-carousel" tabindex="0" role="region" aria-label="Project carousel. Use the left and right arrow keys to browse projects.">
       <div class="carousel-track" id="carousel-track">
  
         <!-- Project 1: Grade Calculator -->
@@ -324,6 +350,7 @@
           </button>
         </div>
       </div>
+      <p class="carousel-hint">Tip: focus the carousel and use &larr; &rarr; arrow keys to browse.</p>
       </div>
     </section>
  
@@ -437,7 +464,14 @@
  
   <footer>
     <p>© <span id="y"></span> Md. Majharul Islam Porbo · compiled with Python energy</p>
-    <p class="tiny">PY-OS interface · built by miporbo</p>
+    <p class="tiny">Boalmari, Faridpur, Bangladesh &middot; GMT+6</p>
+    <nav class="footer-nav" aria-label="Footer">
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+      <a href="#work">Work</a>
+      <a href="#github">GitHub</a>
+      <a href="#contact">Contact</a>
+    </nav>
   </footer>
  
   <!-- Back to top button -->

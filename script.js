@@ -558,34 +558,82 @@ if (carouselTrack && carouselPrev && carouselNext) {
   let autoPaused = false;
   let carouselInView = false;
 
+  /* Self-scheduling setTimeout chain (fixed 2026-12-03): each tick advances
+     one card, then schedules the next tick 2s later. startAuto() never
+     restarts a running timer, so hover/focus/scroll events can no longer
+     reset the clock before it fires. */
   function stopAuto() {
     if (autoTimer !== null) {
-      clearInterval(autoTimer);
+      clearTimeout(autoTimer);
       autoTimer = null;
     }
   }
 
+  function autoCanRun() {
+    return !reduceMotion.matches && !autoPaused && !document.hidden && carouselInView;
+  }
+
+  function scheduleAuto() {
+    if (autoTimer !== null || !autoCanRun()) return;
+    autoTimer = setTimeout(autoTick, AUTO_MS);
+  }
+
+  function autoTick() {
+    autoTimer = null;
+    if (!autoCanRun()) return;
+    const maxScroll = carouselTrack.scrollWidth - carouselTrack.clientWidth;
+    if (carouselTrack.scrollLeft >= maxScroll - 2) {
+      carouselTrack.scrollTo({
+        left: 0,
+        behavior: reduceMotion.matches ? "auto" : "smooth"
+      });
+    } else {
+      moveCarousel(1);
+    }
+    scheduleAuto();
+  }
+
   function startAuto() {
+    scheduleAuto();
+  }
+
+  function restartAuto() {
     stopAuto();
-    if (reduceMotion.matches || autoPaused || document.hidden || !carouselInView) return;
-    autoTimer = setInterval(() => {
-      const maxScroll = carouselTrack.scrollWidth - carouselTrack.clientWidth;
-      if (carouselTrack.scrollLeft >= maxScroll - 2) {
-        carouselTrack.scrollTo({
-          left: 0,
-          behavior: reduceMotion.matches ? "auto" : "smooth"
-        });
-      } else {
-        moveCarousel(1);
-      }
-    }, AUTO_MS);
+    scheduleAuto();
   }
 
   if (carouselWrap) {
     carouselWrap.addEventListener("pointerenter", () => { autoPaused = true; stopAuto(); });
     carouselWrap.addEventListener("pointerleave", () => { autoPaused = false; startAuto(); });
     carouselWrap.addEventListener("focusin", () => { autoPaused = true; stopAuto(); });
-    carouselWrap.addEventListener("focusout", () => { autoPaused = false; startAuto(); });
+    carouselWrap.addEventListener("focusout", (event) => {
+      if (carouselWrap.contains(event.relatedTarget)) return;
+      autoPaused = false;
+      startAuto();
+    });
+
+    /* Keyboard: ArrowLeft / ArrowRight move one card, Home / End jump to
+       the first / last card. Works when the carousel (or anything inside
+       it) has keyboard focus. */
+    carouselWrap.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight") {
+        event.preventDefault();
+        moveCarousel(1);
+        restartAuto();
+      } else if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        moveCarousel(-1);
+        restartAuto();
+      } else if (event.key === "Home") {
+        event.preventDefault();
+        carouselTrack.scrollTo({ left: 0, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        restartAuto();
+      } else if (event.key === "End") {
+        event.preventDefault();
+        carouselTrack.scrollTo({ left: carouselTrack.scrollWidth, behavior: reduceMotion.matches ? "auto" : "smooth" });
+        restartAuto();
+      }
+    });
 
     if ("IntersectionObserver" in window) {
       const carouselObserver = new IntersectionObserver(
@@ -609,8 +657,8 @@ if (carouselTrack && carouselPrev && carouselNext) {
     else startAuto();
   });
 
-  carouselPrev.addEventListener("click", startAuto);
-  carouselNext.addEventListener("click", startAuto);
+  carouselPrev.addEventListener("click", restartAuto);
+  carouselNext.addEventListener("click", restartAuto);
 
   startAuto();
 }

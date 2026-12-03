@@ -351,6 +351,25 @@
         <a class="btn btn-ghost" href="https://github.com/miporbo" target="_blank" rel="noopener">GitHub</a>
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/miporbo" target="_blank" rel="noopener">LinkedIn</a>
       </div>
+
+      <!-- Contact form (added 2026-12-03): posts to Formspree, handled by fetch in script.js. -->
+      <form class="contact-form" id="contact-form" action="https://formspree.io/f/xjyrbbgb" method="POST">
+        <label class="form-field">
+          <span>Name</span>
+          <input type="text" name="name" required autocomplete="name" placeholder="Your name" />
+        </label>
+        <label class="form-field">
+          <span>Email</span>
+          <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+        </label>
+        <label class="form-field">
+          <span>Message</span>
+          <textarea name="message" required rows="5" placeholder="Hello Porbo, ..."></textarea>
+        </label>
+        <input type="text" name="_gotcha" class="form-gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button class="btn btn-primary form-submit" id="form-submit" type="submit">send_message()</button>
+        <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      </form>
     </section>
   </main>
  

@@ -707,3 +707,40 @@ if (!("IntersectionObserver" in window)) {
     });
   }
 })();
+
+/* ---------- CONTACT FORM (added 2026-12-03) ----------
+   Sends to Formspree with fetch so the page never navigates
+   away. Shows a success or error message on the page, and the
+   submit button is disabled while sending. */
+(function () {
+  const form = document.getElementById("contact-form");
+  const submitBtn = document.getElementById("form-submit");
+  const statusEl = document.getElementById("form-status");
+  if (!form || !submitBtn || !statusEl) return;
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = "sending...";
+    statusEl.textContent = "";
+    statusEl.className = "form-status";
+
+    try {
+      const response = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+        headers: { Accept: "application/json" }
+      });
+      if (!response.ok) throw new Error("Formspree error: " + response.status);
+      statusEl.textContent = "> Message sent. Porbo will reply soon.";
+      statusEl.classList.add("success");
+      form.reset();
+    } catch (error) {
+      statusEl.textContent = "> Could not send. Please email miporbo@gmail.com directly.";
+      statusEl.classList.add("error");
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = "send_message()";
+    }
+  });
+})();

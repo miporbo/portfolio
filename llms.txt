@@ -1,0 +1,34 @@
+# Md. Majharul Islam Porbo — Python Developer
+
+> Md. Majharul Islam Porbo is a Python developer from Boalmari, Faridpur, Bangladesh, and a 3rd semester Computer Technology student at Dhaka Polytechnic Institute. He builds practical CLI tools, file automation, and small real tasks in Python, and is learning APIs and automation. He is open to internships and freelance work.
+
+## Portfolio
+
+- [Home](https://porbo.cyou/): Personal portfolio — about, stack, work, experience, services, contact.
+- [About](https://porbo.cyou/#about): Background, current focus, and what he is doing now.
+- [Stack](https://porbo.cyou/#stack): Python, FastAPI, Django, Flask, Pandas, NumPy, SQL, Git, Linux, REST APIs, HTML/CSS, Automation.
+- [Work](https://porbo.cyou/#work): Five Python CLI projects with case studies and terminal demos.
+- [Experience](https://porbo.cyou/#experience): Behavioral Productivity Intern at Excelerate (Dec 2026–Present); Diploma in Computer Technology, Dhaka Polytechnic Institute (2025–2030); SSC Science, Boalmari George Academy (2025, GPA 4.00).
+- [Services](https://porbo.cyou/#services): CLI tools, file automation, Python problem-solving. Web apps and ML are not offered yet.
+- [Contact](https://porbo.cyou/#contact): Contact form and links.
+- [Resume](https://porbo.cyou/Resume.pdf): CV in PDF format.
+
+## Projects
+
+- [Grade Calculator](https://github.com/miporbo/python-projects/tree/main/Grade-Calculator): A CLI tool that takes subject marks, calculates the average, and assigns a grade (A+ to F) based on performance.
+- [Quiz Game](https://github.com/miporbo/python-projects/tree/main/Quiz%20Game): Interactive terminal quiz with multiple questions, live score tracking, and a play-again option.
+- [To-Do App](https://github.com/miporbo/python-projects/tree/main/TO%20DO%20APP): Terminal-based task manager to add, view and delete tasks, with tasks saved to a text file.
+- [Number Guessing Game](https://github.com/miporbo/python-projects/tree/main/Number-Guessing-Game): Terminal game where the computer picks a number from 1 to 100 and you guess it with higher or lower hints.
+- [Password Generator](https://github.com/miporbo/python-projects/tree/main/Password-Generator): Generates a random password of any length from letters, digits and symbols, with input validation.
+- [All Python projects](https://github.com/miporbo/python-projects): Source code for every project.
+
+## Profiles
+
+- [GitHub](https://github.com/miporbo)
+- [LinkedIn](https://www.linkedin.com/in/miporbo)
+
+## Contact
+
+- Email: miporbo@gmail.com
+- Location: Boalmari, Faridpur, Bangladesh (GMT+6)
+- Open to internships and freelance work.

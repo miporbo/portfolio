@@ -1,0 +1,133 @@
+# Md. Majharul Islam Porbo — Python Developer
+
+> Md. Majharul Islam Porbo is a Python developer from Boalmari, Faridpur, Bangladesh, and a 3rd semester Computer Technology student at Dhaka Polytechnic Institute. He builds practical CLI tools, file automation, and small real tasks in Python, and is learning APIs and automation. He is open to internships and freelance work.
+
+## About
+
+I'm a 3rd semester Computer Technology student at Dhaka Polytechnic Institute. I'm learning Python by building hands-on programs and strengthening my fundamentals: lists, dictionaries, loops, functions, error handling and basic file handling. Next, I'm moving on to OOP, then APIs and automation. My goal is to build useful tools and to start with internships and freelance work.
+
+- Name: Md. Majharul Islam Porbo
+- Studying: Computer Technology, Dhaka Polytechnic
+- Core: Python 3
+- Direction: Backend, Automation
+- Location: Boalmari, Faridpur, Bangladesh, GMT+6
+- Status: Open to Internship
+
+### Now (updated Dec 2026)
+
+- Learning APIs and automation — the next step after CLI tools.
+- Building Contact Book next — a CLI contact book that saves numbers to a text file.
+- 3rd semester, Diploma in Computer Technology, Dhaka Polytechnic Institute.
+- Open to internship.
+
+## Stack
+
+Python, FastAPI, Django, Flask, Pandas, NumPy, SQL, Git, Linux, REST APIs, HTML/CSS, Automation.
+
+## Work
+
+### Grade Calculator
+
+A Python command-line program that takes marks for three subjects, calculates the average, and assigns a grade from A+ to F.
+
+What it does: takes the student's name and three subject names; accepts marks for each subject; calculates the average marks; assigns a grade using conditional statements.
+
+What I learned: getting user input with input(); converting input with int(); variables and arithmetic operations; using if, elif, and else; comparing values with operators.
+
+Source: https://github.com/miporbo/python-projects/tree/main/Grade-Calculator
+
+### Quiz Game
+
+Interactive terminal quiz with multiple questions, live score tracking, and a play-again option.
+
+How it works: five questions live as a list of dictionaries, each with a question and an answer. A for loop asks them one by one; answers are compared with strip().lower(), so extra spaces and capital letters do not matter. A wrong answer shows the correct one, and the final score out of 5 comes with a message based on the result. Answering 'yes' to play again calls run_quiz() again.
+
+Choices: questions are data, not code: adding one means adding a dictionary. The case-insensitive compare never punishes 'Dhaka' vs 'dhaka'.
+
+Honest note: the five questions are fixed in the code — no shuffle, and new ones need a file edit. Next step: load questions from a file and shuffle them.
+
+What it does: five questions as a list of dictionaries; a for loop asks them; answers checked with if and else; score tracked with variables; functions organize the code.
+
+Sample run:
+
+```
+Welcome to the quiz! Please answer the following questions:
+What is the capital of Bangladesh? dhaka
+Correct!
+Which language are we learning? Java
+Incorrect! The correct answer is: Python
+What is 5 + 3? 8
+Correct!
+Which is the largest planet? Jupiter
+Correct!
+How many days are in a week? 7
+Correct!
+Your final score is: 4/5
+Good job! You got more than half of the answers correct!
+Do you want to play again? (yes/no) no
+Goodbye!
+```
+
+Source: https://github.com/miporbo/python-projects/tree/main/Quiz%20Game
+
+### To-Do App
+
+A Python command-line task manager with a menu for adding, viewing, and deleting tasks. Tasks are saved to a text file, so they are still there the next time the program runs.
+
+How it works: a menu loop (add / view / delete / exit) built from small functions. Tasks live in a list; viewing numbers them with enumerate, deleting pops one by its number. Wrong input is caught with try and except, so the program never crashes. On exit with option 4 the list is written to tasks.txt and read back on the next start, so tasks survive between runs.
+
+Choices: a plain text file instead of a database: simple and readable. One function per job instead of one long script.
+
+Honest note: tasks save only when you exit with option 4, and there is no edit option yet. The menu used to run twice because main() was called twice — fixed Dec 2026 by removing the duplicate call.
+
+What it does: menu-based interface (add, view, delete, exit); shows tasks with numbers; deletes a task by its number; handles invalid input without crashing; saves tasks to a text file and loads them on start.
+
+Source: https://github.com/miporbo/python-projects/tree/main/TO%20DO%20APP
+
+### Number Guessing Game
+
+A Python terminal game where the computer picks a secret number between 1 and 100 and the player guesses it with higher or lower hints.
+
+What it does: picks a random secret number from 1 to 100; gives a hint (too low or too high) after every guess; counts how many attempts the player used; handles invalid input without counting it as a guess; lets the player play again.
+
+What I learned: using the random module; repeating with a while loop, with break and continue; handling errors with try and except; putting the game inside a function; keeping game values inside the function so every round starts fresh.
+
+Source: https://github.com/miporbo/python-projects/tree/main/Number-Guessing-Game
+
+### Password Generator
+
+A Python command-line program that generates a random password of the length you choose, mixing letters, digits, and symbols.
+
+What it does: asks for the password length; mixes lowercase letters, uppercase letters, digits, and symbols; asks again if the input is text, zero, or negative; generates the password inside a separate function.
+
+What I learned: using the random and string modules; building text step by step with a for loop; checking input with try, except, and a while loop; writing a function with a parameter and a return value.
+
+Source: https://github.com/miporbo/python-projects/tree/main/Password-Generator
+
+All Python projects: https://github.com/miporbo/python-projects
+
+## Experience
+
+- Behavioral Productivity Intern, Excelerate, Sub-team 1 (Dec 2026 — Present). Working with a remote team on productivity and behavior. Weekly action meetings with sub-team 1.
+- Diploma in Computer Technology, Dhaka Polytechnic Institute (2025 — 2030, 3rd semester). Learning computer technology, now in 3rd semester. Focus: programming, automation and APIs.
+- SSC — Science, Boalmari George Academy, Dhaka Board (2025, GPA 4.00). Finished SSC in Science with GPA 4.00.
+
+## Services
+
+- CLI tools: small terminal programs built to order — calculators, quiz games, to-do lists, password tools. Simple, fast, no install needed. Clean code with input checks and file saving.
+- File automation: scripts that organize files, read and write data, and turn messy text or CSV files into clean reports. One small daily task, done by a script instead of by hand.
+- Python problem-solving: small Python scripts for everyday problems — expense lists, organizers, simple trackers. I start from your exact steps, then build the script around them.
+- Note: web apps and ML are not offered yet.
+
+## Profiles
+
+- GitHub: https://github.com/miporbo
+- LinkedIn: https://www.linkedin.com/in/miporbo
+
+## Contact
+
+- Email: miporbo@gmail.com
+- Location: Boalmari, Faridpur, Bangladesh (GMT+6)
+- Open to internships and freelance work.
+- Resume (PDF): https://porbo.cyou/Resume.pdf
+- Portfolio: https://porbo.cyou/

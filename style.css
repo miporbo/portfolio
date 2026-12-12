@@ -2273,3 +2273,57 @@ html[data-theme="light"] .avail-badge i {
     animation: none;
   }
 }
+
+/* Project card mini terminal (real sample output) */
+.card-term {
+  margin-bottom: 16px;
+  box-shadow: none;
+}
+
+.card-term .term-bar {
+  padding: 8px 12px;
+}
+
+.card-term-body {
+  padding: 12px 14px 14px;
+  font-family: var(--font-m);
+  font-size: 12px;
+  line-height: 1.75;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.card-term-body p {
+  margin: 0;
+}
+
+.card-term-body .ok {
+  color: var(--yellow);
+}
+
+/* Small polish: selection + scrollbar in theme colours */
+::selection {
+  background: rgba(0, 240, 255, 0.28);
+}
+
+html {
+  scrollbar-color: rgba(0, 240, 255, 0.35) var(--bg);
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 240, 255, 0.35);
+  border-radius: 5px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 240, 255, 0.55);
+}

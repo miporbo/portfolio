@@ -108,7 +108,6 @@ All Python projects: https://github.com/miporbo/python-projects
 
 ## Experience
 
-- Behavioral Productivity Intern, Excelerate, Sub-team 1 (Dec 2026 — Present). Working with a remote team on productivity and behavior. Weekly action meetings with sub-team 1.
 - Diploma in Computer Technology, Dhaka Polytechnic Institute (2025 — 2030, 3rd semester). Learning computer technology, now in 3rd semester. Focus: programming, automation and APIs.
 - SSC — Science, Boalmari George Academy, Dhaka Board (2025, GPA 4.00). Finished SSC in Science with GPA 4.00.
 

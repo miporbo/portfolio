@@ -8,7 +8,7 @@
 - [About](https://porbo.cyou/#about): Background, current focus, and what he is doing now.
 - [Stack](https://porbo.cyou/#stack): Python, FastAPI, Django, Flask, Pandas, NumPy, SQL, Git, Linux, REST APIs, HTML/CSS, Automation.
 - [Work](https://porbo.cyou/#work): Five Python CLI projects with case studies and terminal demos.
-- [Experience](https://porbo.cyou/#experience): Behavioral Productivity Intern at Excelerate (Dec 2026–Present); Diploma in Computer Technology, Dhaka Polytechnic Institute (2025–2030); SSC Science, Boalmari George Academy (2025, GPA 4.00).
+- [Experience](https://porbo.cyou/#experience): Diploma in Computer Technology, Dhaka Polytechnic Institute (2025–2030); SSC Science, Boalmari George Academy (2025, GPA 4.00).
 - [Services](https://porbo.cyou/#services): CLI tools, file automation, Python problem-solving. Web apps and ML are not offered yet.
 - [Contact](https://porbo.cyou/#contact): Contact form and links.
 - [Resume](https://porbo.cyou/Resume.pdf): CV in PDF format.

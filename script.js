@@ -925,7 +925,6 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
       "SQL · Git · Linux · REST APIs · HTML/CSS · Automation"
     ],
     experience: [
-      "Dec 2026 — Present: Behavioral Productivity Intern, Excelerate.",
       "2025 — 2030: Diploma in Computer Technology, Dhaka Polytechnic."
     ],
     services: [

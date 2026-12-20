@@ -165,7 +165,7 @@ const projectDetails = {
     kicker: "PROJECT 01 // LIVE",
     title: "Grade Calculator",
     description:
-      "A Python command-line program that takes marks for three subjects, calculates the average, and assigns a grade from A+ to F.",
+      "Marks in, grade out. Enter a name and marks for three subjects and the program works out the average and the grade (A+ to F) for you, so there is no adding up by hand and no slip in the maths.",
     features: [
       "Takes the student's name and three subject names.",
       "Accepts marks for each subject.",
@@ -198,7 +198,7 @@ const projectDetails = {
     kicker: "PROJECT 02 // LIVE",
     title: "Quiz Game",
     description:
-      "A Python terminal quiz that asks five questions, checks answers, tracks the score, and lets the player play again.",
+      "A ready-made practice round: five questions asked one by one, answers checked on the spot (capitals and extra spaces do not matter), the score counted for you, and a replay option at the end.",
     features: [
       "Displays five quiz questions.",
       "Checks the player's answers, ignoring capital letters and extra spaces.",
@@ -243,7 +243,7 @@ const projectDetails = {
     kicker: "PROJECT 03 // LIVE",
     title: "To-Do App",
     description:
-      "A Python command-line task manager with a menu for adding, viewing, and deleting tasks. Tasks are saved to a text file, so they are still there the next time the program runs.",
+      "A task list that remembers. Add, view and delete tasks from a numbered menu; the list is saved to a text file, so it is still there the next time you open the program. Wrong menu choices are caught, not crashed on.",
     features: [
       "Menu-based interface: add, view, delete, or exit.",
       "Shows tasks with numbers (1, 2, 3...).",
@@ -289,7 +289,7 @@ const projectDetails = {
     kicker: "PROJECT 04 // LIVE",
     title: "Number Guessing Game",
     description:
-      "A Python terminal game where the computer picks a secret number between 1 and 100 and the player guesses it with higher or lower hints.",
+      "A small interactive game: the computer picks a secret number from 1 to 100 and answers every guess with a higher-or-lower hint, counting your attempts until you land it. Typing letters by mistake does not count as a guess.",
     features: [
       "Picks a random secret number from 1 to 100.",
       "Gives a hint (too low or too high) after every guess.",
@@ -325,7 +325,7 @@ const projectDetails = {
     kicker: "PROJECT 05 // LIVE",
     title: "Password Generator",
     description:
-      "A Python command-line program that generates a random password of the length you choose, mixing letters, digits, and symbols.",
+      "Strong passwords without thinking one up. Choose a length and get a random mix of letters, digits and symbols in one command — a different password for every account instead of the same weak one everywhere. A wrong length just gets asked again.",
     features: [
       "Asks for the password length.",
       "Mixes lowercase letters, uppercase letters, digits, and symbols.",
@@ -762,6 +762,153 @@ if (carouselTrack && carouselPrev && carouselNext) {
 
   startAuto();
 }
+
+/* ---------- PROJECT CARD TERMINAL RUNS (added 2026-12-20) ----------
+   Each card's mini terminal plays its real sample output: the
+   first line types itself, the rest appear one by one, the final
+   result line holds, then the run loops after a pause. Only cards
+   actually on screen animate (IntersectionObserver also accounts
+   for carousel clipping), starts are staggered by card order, and
+   everything stops back to the full static output when a card
+   leaves the screen, the tab hides, or the project modal opens.
+   Reduced motion / no IntersectionObserver = static full output,
+   exactly as before. The terminal is aria-hidden decoration; the
+   card title and description carry the meaning for screen readers.
+   Fixed body height in CSS, so lines appearing never shift layout. */
+(function () {
+  const bodies = Array.from(document.querySelectorAll(".card-term-body"));
+  if (!bodies.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  const TYPE_MS = 26;      // per character, first line only
+  const LINE_MS = 430;     // pause between output lines
+  const HOLD_MS = 2800;    // final result stays readable
+  const REST_MS = 750;     // blank pause before the next run
+  const STAGGER_MS = 450;  // offset per card so runs do not sync up
+
+  const runs = bodies.map((body, cardIndex) => {
+    const lines = Array.from(body.querySelectorAll("p"));
+    return {
+      body,
+      lines,
+      texts: lines.map((line) => line.textContent),
+      delay: cardIndex * STAGGER_MS,
+      timer: null,
+      inView: false,
+      step: 0,
+      chars: 0
+    };
+  }).filter((run) => run.lines.length > 1);
+  if (!runs.length) return;
+
+  function showFull(run) {
+    run.lines.forEach((line, i) => {
+      line.textContent = run.texts[i];
+      line.classList.remove("term-typing");
+      line.classList.add("term-show");
+    });
+  }
+
+  function stop(run) {
+    if (run.timer !== null) {
+      clearTimeout(run.timer);
+      run.timer = null;
+    }
+    run.step = 0;
+    run.chars = 0;
+    showFull(run);
+  }
+
+  function canRun(run) {
+    return run.inView && !document.hidden &&
+      !document.body.classList.contains("modal-open");
+  }
+
+  function schedule(run, ms) {
+    run.timer = setTimeout(() => tick(run), ms);
+  }
+
+  function tick(run) {
+    run.timer = null;
+    if (!canRun(run)) {
+      // Paused (off-screen / hidden tab / modal open): rest on the
+      // full static output and check again shortly if still in view.
+      showFull(run);
+      if (run.inView) schedule(run, 600);
+      return;
+    }
+
+    const first = run.lines[0];
+
+    if (run.step === 0) {
+      // Start of a run: clear every line, type the first one.
+      run.lines.forEach((line) => line.classList.remove("term-show"));
+      first.classList.add("term-show", "term-typing");
+      run.chars = 0;
+      first.textContent = "";
+      run.step = 1;
+      schedule(run, TYPE_MS);
+      return;
+    }
+
+    if (run.step === 1) {
+      run.chars++;
+      first.textContent = run.texts[0].slice(0, run.chars);
+      if (run.chars < run.texts[0].length) {
+        schedule(run, TYPE_MS);
+      } else {
+        first.classList.remove("term-typing");
+        run.step = 2;
+        schedule(run, LINE_MS);
+      }
+      return;
+    }
+
+    if (run.step >= 2 && run.step < run.lines.length + 1) {
+      // Reveal output lines one by one; the last is the result.
+      run.lines[run.step - 1].classList.add("term-show");
+      run.step++;
+      schedule(run, run.step < run.lines.length + 1 ? LINE_MS : HOLD_MS);
+      return;
+    }
+
+    // Hold finished: blank the terminal, rest, then run it again.
+    run.lines.forEach((line) => line.classList.remove("term-show"));
+    run.step = 0;
+    schedule(run, REST_MS);
+  }
+
+  function start(run) {
+    if (run.timer !== null) return;
+    run.step = 0;
+    schedule(run, run.delay);
+  }
+
+  runs.forEach((run) => run.body.classList.add("term-anim"));
+  runs.forEach(showFull);
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const run = runs.find((r) => r.body === entry.target);
+        if (!run) return;
+        run.inView = entry.isIntersecting;
+        if (run.inView) start(run);
+        else stop(run);
+      });
+    },
+    { threshold: 0.35 }
+  );
+  runs.forEach((run) => observer.observe(run.body));
+
+  document.addEventListener("visibilitychange", () => {
+    runs.forEach((run) => {
+      if (document.hidden) stop(run);
+      else if (run.inView) start(run);
+    });
+  });
+})();
 
 /* ---------- SCROLL REVEAL ANIMATION (reworked 2026-12-03, batch 2) ----------
    Once-only, smoother (14px rise, .6s), and progressively enhanced:

@@ -2287,6 +2287,9 @@ html[data-theme="light"] .avail-badge i {
 }
 
 .card-term-body {
+  /* Fixed height for exactly 4 output lines (12px x 1.75 x 4 + padding),
+     so the animated run never shifts the card layout. */
+  height: 110px;
   padding: 12px 14px 14px;
   font-family: var(--font-m);
   font-size: 12px;
@@ -2302,6 +2305,35 @@ html[data-theme="light"] .avail-badge i {
 
 .card-term-body .ok {
   color: var(--yellow);
+}
+
+/* Animated card terminal run: lines fade in one by one while the
+   card is on screen. Without JS (no .term-anim) or with reduced
+   motion, every line is simply visible as before. */
+.card-term-body.term-anim p {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.card-term-body.term-anim p.term-show {
+  opacity: 1;
+}
+
+.card-term-body.term-anim p.term-typing::after {
+  content: "\258b";
+  color: var(--cyan);
+  animation: demo-blink 1s steps(2, start) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card-term-body.term-anim p {
+    opacity: 1;
+    transition: none;
+  }
+
+  .card-term-body.term-anim p.term-typing::after {
+    animation: none;
+  }
 }
 
 /* Small polish: selection + scrollbar in theme colours */

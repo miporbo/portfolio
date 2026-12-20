@@ -610,15 +610,22 @@ if (carouselTrack && carouselPrev && carouselNext) {
   function updateCarousel() {
     const step = slideStep();
     const maxScroll = carouselTrack.scrollWidth - carouselTrack.clientWidth;
-    const first = Math.round(carouselTrack.scrollLeft / step);
-    const visible = Math.max(1, Math.round(carouselTrack.clientWidth / step));
+    const gap = step - slides[0].offsetWidth;
+    const visible = Math.max(1, Math.floor((carouselTrack.clientWidth + gap + 1) / step));
+    const first = Math.min(
+      Math.floor((carouselTrack.scrollLeft + 2) / step),
+      Math.max(0, slides.length - visible)
+    );
     const last = Math.min(first + visible, slides.length);
 
     carouselPrev.disabled = carouselTrack.scrollLeft <= 2;
     carouselNext.disabled = carouselTrack.scrollLeft >= maxScroll - 2;
 
     if (carouselCount) {
-      carouselCount.textContent = `${first + 1}-${last} / ${slides.length}`;
+      carouselCount.textContent =
+        first + 1 === last
+          ? `${last} / ${slides.length}`
+          : `${first + 1}-${last} / ${slides.length}`;
     }
   }
 
@@ -940,7 +947,7 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
     ]
   };
 
-  print("PY//OS shell — type 'help' and press Enter.");
+  print("PY//OS shell — ready.");
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -964,7 +971,7 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
       return;
     }
     print("command not found: " + cmd, "hero-term-err");
-    print("type 'help' to see the commands.");
+    print("Type 'help' to see available commands.");
   });
 
   // Clear button: same as typing "clear".
@@ -1073,7 +1080,7 @@ if (!("IntersectionObserver" in window) || revealReduceMotion) {
       statusEl.classList.add("error");
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = "send_message()";
+      submitBtn.textContent = "Send message";
     }
   });
 })();

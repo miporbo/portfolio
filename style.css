@@ -2226,6 +2226,8 @@ html[data-theme="light"] .avail-badge i {
 
 .now-list a {
   color: var(--cyan);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ---------- Modal sample demo (added 2026-12-03, batch 4) ---------- */
